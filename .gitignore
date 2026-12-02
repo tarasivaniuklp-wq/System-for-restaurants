@@ -1,0 +1,32 @@
+# Compiled object files & executables
+*.o
+*.obj
+*.exe
+*.out
+
+# Build & output directories
+build/
+cmake-build-*/
+output/
+include/output/
+
+# Archives
+*.zip
+*.tar.gz
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+users.json
+database.json
+restoran.json
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+Notes.cpp
