@@ -11,7 +11,8 @@
 #include<fstream>
 #include<string>
 #include<random>        
-#include<cstdlib>      
+#include<cstdlib>
+#include <stdexcept>      
 #include<algorithm>
 #include<climits>
 #include <pqxx/pqxx>
@@ -43,8 +44,13 @@ public:
 #ifndef TESTING
 
 int main() {
-    std::string connection_str = "host=ep-orange-moon-alk9khrv.c-3.eu-central-1.aws.neon.tech "
-                                 "user=neondb_owner password=REDACTED dbname=neondb sslmode=require";
+    const char* db_url = std::getenv("DATABASE_URL");
+
+    if (db_url == nullptr || *db_url == '\0') {
+        throw std::runtime_error("DATABASE_URL is not set");
+    }
+
+    std::string connection_str(db_url);
 
     try {
         auto storage = std::make_shared<PostgresStorage>(connection_str);
