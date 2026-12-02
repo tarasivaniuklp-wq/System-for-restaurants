@@ -81,7 +81,7 @@ Install libpqxx for a 64-bit Windows triplet (from your vcpkg directory):
 Set `VCPKG_ROOT` to your local vcpkg directory. For example:
 
 ```powershell
-$env:VCPKG_ROOT = "D:\\path\\to\\vcpkg"
+$env:VCPKG_ROOT = "D:\path\to\vcpkg"
 cmake -S . -B build
 cmake --build build --config Release
 ```
