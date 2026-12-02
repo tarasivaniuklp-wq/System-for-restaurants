@@ -112,7 +112,7 @@ class AdminUser : public User{
     }
     
     void generate_password() override {
-        password=REDACTED
+        password = "A-" + random_part(8);
     }
     void show_permissions() const override{
         cout << "Admin permissions:\n";
